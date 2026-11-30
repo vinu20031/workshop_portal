@@ -7,8 +7,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # --- Environment-driven secrets (never hard-code in production) ---
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-me")
 DEBUG = os.environ.get("DEBUG", "True") == "True"
-ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+ALLOWED_HOSTS = [
+    h
+    for h in os.environ.get(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1,.onrender.com,workshop-portal-hyc1.onrender.com",
+    ).split(",")
+    if h
+]
+CSRF_TRUSTED_ORIGINS = [
+    o
+    for o in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://*.onrender.com,https://workshop-portal-hyc1.onrender.com",
+    ).split(",")
+    if o
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

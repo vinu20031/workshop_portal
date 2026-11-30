@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My sessions{% endblock %}
+{% block content %}
+<h1>My sessions</h1>
+<h2>Workshops I organise ({{ organised|length }})</h2>
+{% if organised %}<div class="tickets">{% for w in organised %}{% include "workshops/_card.html" %}{% endfor %}</div>
+{% else %}<p class="muted">You haven't proposed anything yet. <a href="{% url 'workshop_create' %}">Propose your first workshop →</a></p>{% endif %}
+
+<section class="panel"><h2>Seats I've reserved ({{ joined|length }})</h2>
+{% for r in joined %}<div class="reqrow"><span><a href="{{ r.workshop.get_absolute_url }}">{{ r.workshop.title }}</a>
+  <span class="muted">· {{ r.workshop.session_date|date:"d M Y, g:i A" }}</span></span>
+  <span class="badge {{ r.workshop.state }}">{{ r.workshop.state_label }}</span></div>
+{% empty %}<p class="muted">No reservations yet. <a href="{% url 'catalog' %}">Browse workshops →</a></p>{% endfor %}</section>
+{% endblock %}

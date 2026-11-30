@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<section class="panel narrow"><h1>Edit profile</h1>
+<form method="post" enctype="multipart/form-data" class="form" id="profile-form">{% csrf_token %}{% include "_form_fields.html" %}
+<div class="actions"><button class="btn">Save</button><a class="linkbtn" href="{% url 'profile' %}">Cancel</a></div></form></section>
+{% endblock %}

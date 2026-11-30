@@ -1,0 +1,13 @@
+<article class="ticket reveal">
+  <a class="stub" href="{{ w.get_absolute_url }}">
+    <b>{{ w.session_date|date:"d" }}</b><span>{{ w.session_date|date:"M" }}</span><small>{{ w.session_date|date:"D" }}</small>
+  </a>
+  <div class="ticket-body">
+    <div class="row"><span class="chip">{{ w.get_category_display }}</span><span class="badge {{ w.state }}">{{ w.state_label }}</span></div>
+    <h3><a href="{{ w.get_absolute_url }}">{{ w.title }}</a></h3>
+    <p class="muted">🎤 {{ w.speaker_name }} &nbsp;·&nbsp; 📍 {{ w.venue }}</p>
+    <p class="muted">🕒 {{ w.session_date|date:"g:i A" }} – {{ w.end_time|date:"g:i A" }} ({{ w.duration_display }})</p>
+    <div class="meter {{ w.state }}"><span style="width:{{ w.fill_percent }}%"></span></div>
+    <p class="seats">{{ w.seats_left }} of {{ w.seat_limit }} seats left</p>
+  </div>
+</article>

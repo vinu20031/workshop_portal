@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="panel narrow wide-form">
+  <h1>{{ heading }}</h1>
+  {% if creating %}<p class="muted">Fill in the details below. Dates must be in the future and sessions must finish before midnight.</p>{% endif %}
+  <form method="post" class="form" id="workshop-form" data-future="{% if creating %}1{% endif %}">
+    {% csrf_token %}{% include "_form_fields.html" %}
+    <div class="hint" id="end-preview"></div>
+    <div class="actions"><button class="btn">{% if creating %}Publish proposal{% else %}Save changes{% endif %}</button>
+    <a class="linkbtn" href="{% if w %}{{ w.get_absolute_url }}{% else %}{% url 'catalog' %}{% endif %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

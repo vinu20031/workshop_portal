@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Workshops{% endblock %} · Conclave</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{% url 'catalog' %}"><i>✦</i> Conclave</a>
+    <nav class="links">
+      <a href="{% url 'catalog' %}" class="{% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Workshops</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'my_workshops' %}" class="{% if request.resolver_match.url_name == 'my_workshops' %}active{% endif %}">My sessions</a>
+        <a class="btn small" href="{% url 'workshop_create' %}">+ Propose</a>
+        <a class="me" href="{% url 'profile' %}">{% include "_avatar.html" with p=user.profile cls="sm" %}<span>{{ user.first_name|default:user.username }}</span></a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Log out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a class="btn small" href="{% url 'signup' %}">Join free</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  {% if messages %}<div class="messages">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">✦ Conclave · Department of Computer Science · Workshop &amp; Speaker Portal</footer>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

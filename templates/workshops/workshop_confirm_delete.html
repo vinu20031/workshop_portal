@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Delete workshop{% endblock %}
+{% block content %}
+<section class="panel narrow center"><h1>Delete “{{ w.title }}”?</h1>
+<p class="muted">All seat reservations for it will be removed too. This can't be undone.</p>
+<form method="post">{% csrf_token %}<button class="btn danger">Yes, delete</button>
+<a class="linkbtn" href="{{ w.get_absolute_url }}">Keep it</a></form></section>
+{% endblock %}

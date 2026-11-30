@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="panel narrow"><h1>Welcome back</h1>
+<form method="post" class="form">{% csrf_token %}{% include "_form_fields.html" %}
+<input type="hidden" name="next" value="{{ request.GET.next }}">
+<button class="btn">Log in</button></form>
+<p class="muted">New here? <a href="{% url 'signup' %}">Create an account</a></p></section>
+{% endblock %}

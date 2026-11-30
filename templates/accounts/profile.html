@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="panel profile">
+  {% include "_avatar.html" with p=user.profile cls="xl" %}
+  <div><h1>{{ user.first_name|default:user.username }}</h1><p class="muted">@{{ user.username }} · {{ user.email }}</p>
+  {% if user.profile.bio %}<p>{{ user.profile.bio }}</p>{% endif %}
+  {% if user.profile.department %}<p class="muted">🎓 {{ user.profile.department }}</p>{% endif %}
+  <p><b>{{ organised }}</b> organised · <b>{{ joined }}</b> seats reserved</p>
+  <div class="actions"><a class="btn" href="{% url 'profile_edit' %}">Edit profile &amp; photo</a>
+  <a class="btn ghost" href="{% url 'my_workshops' %}">My sessions</a></div></div>
+</section>
+{% endblock %}

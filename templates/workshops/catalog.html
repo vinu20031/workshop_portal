@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Workshops{% endblock %}
+{% block content %}
+{% if not filtered and page_obj.number == 1 %}
+<section class="hero">
+  <span class="eyebrow">Department of Computer Science</span>
+  <h1>Learn from the people <em>building</em> it.</h1>
+  <p>Hands-on workshops, research colloquia and seminar series — reserve a seat in seconds, or propose your own session.</p>
+  <div class="stats">
+    <div><b>{{ stats.upcoming }}</b><span>upcoming sessions</span></div>
+    <div><b>{{ stats.speakers }}</b><span>speakers</span></div>
+    <div><b>{{ stats.registrations }}</b><span>seats reserved</span></div>
+  </div>
+  {% if next_up %}
+  <a class="nextup" href="{{ next_up.get_absolute_url }}">
+    <span>⏱ Next up</span><b>{{ next_up.title }}</b>
+    <span class="countdown" data-start="{{ next_up.session_date|date:'c' }}"></span>
+  </a>{% endif %}
+</section>
+{% endif %}
+
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search title, speaker or venue…">
+  <select name="category"><option value="">All formats</option>
+    {% for v, l in categories %}<option value="{{ v }}" {% if v == category %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="when">
+    <option value="upcoming" {% if when == 'upcoming' %}selected{% endif %}>Upcoming</option>
+    <option value="past" {% if when == 'past' %}selected{% endif %}>Past sessions</option>
+    <option value="all" {% if when == 'all' %}selected{% endif %}>All</option></select>
+  <button class="btn">Search</button>
+  {% if filtered %}<a class="linkbtn" href="{% url 'catalog' %}">Clear</a>{% endif %}
+</form>
+
+{% if page_obj.object_list %}
+<div class="tickets">{% for w in page_obj %}{% include "workshops/_card.html" %}{% endfor %}</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+  {% if page_obj.has_previous %}<a href="?{{ qs }}page={{ page_obj.previous_page_number }}">← Previous</a>{% else %}<span class="off">← Previous</span>{% endif %}
+  {% for n in page_range %}
+    {% if n == ellipsis %}<span class="off">…</span>
+    {% elif n == page_obj.number %}<span class="current">{{ n }}</span>
+    {% else %}<a href="?{{ qs }}page={{ n }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}<a href="?{{ qs }}page={{ page_obj.next_page_number }}">Next →</a>{% else %}<span class="off">Next →</span>{% endif %}
+</nav>
+<p class="muted center">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} sessions</p>
+{% endif %}
+{% else %}
+<div class="panel center"><h2>No sessions here yet 🌌</h2><p class="muted">Nothing matches. Try another search, or propose the first one.</p>
+<a class="btn" href="{% url 'workshop_create' %}">Propose a workshop</a></div>
+{% endif %}
+{% endblock %}

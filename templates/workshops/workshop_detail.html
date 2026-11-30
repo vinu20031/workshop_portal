@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ w.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'catalog' %}">← All workshops</a>
+<section class="detail">
+  <div class="panel main">
+    <div class="row"><span class="chip">{{ w.get_category_display }}</span><span class="badge {{ w.state }}">{{ w.state_label }}</span></div>
+    <h1>{{ w.title }}</h1>
+    <p class="muted">Presented by <b>{{ w.speaker_name }}</b> · <a href="mailto:{{ w.speaker_email }}">{{ w.speaker_email }}</a></p>
+    {% if w.description %}<p>{{ w.description|linebreaksbr }}</p>{% endif %}
+    <p class="owner">Organised by {% include "_avatar.html" with p=w.organizer.profile cls="xs" %} <b>{{ w.organizer.first_name|default:w.organizer.username }}</b></p>
+    {% if is_owner %}
+      <div class="actions"><a class="btn" href="{% url 'workshop_update' w.pk %}">Edit workshop</a>
+      <a class="btn danger" href="{% url 'workshop_delete' w.pk %}">Delete</a></div>
+    {% endif %}
+  </div>
+
+  <aside class="panel side">
+    {% if w.state != 'completed' and w.state != 'live' %}<div class="countdown big" data-start="{{ w.session_date|date:'c' }}"></div>{% endif %}
+    <dl class="facts">
+      <div><dt>📅 Date</dt><dd>{{ w.session_date|date:"l, d F Y" }}</dd></div>
+      <div><dt>🕒 Time</dt><dd>{{ w.session_date|date:"g:i A" }} – {{ w.end_time|date:"g:i A" }} ({{ w.duration_display }})</dd></div>
+      <div><dt>📍 Venue</dt><dd>{{ w.venue }}</dd></div>
+    </dl>
+    <div class="meter {{ w.state }}"><span style="width:{{ w.fill_percent }}%"></span></div>
+    <p class="seats">{{ w.seats_taken }} reserved · {{ w.seats_left }} of {{ w.seat_limit }} seats left</p>
+
+    {% if not user.is_authenticated %}
+      <a class="btn wide" href="{% url 'login' %}?next={{ request.path }}">Log in to reserve a seat</a>
+    {% elif registered %}
+      <p class="msg">✅ You have a seat.</p>
+      {% if w.state != 'completed' %}<form method="post" action="{% url 'cancel_seat' w.pk %}">{% csrf_token %}<button class="btn ghost wide">Release my seat</button></form>{% endif %}
+    {% elif w.state == 'completed' %}<p class="msg info">This session has finished.</p>
+    {% elif w.is_full %}<p class="msg error">Fully booked.</p>
+    {% else %}<form method="post" action="{% url 'reserve_seat' w.pk %}">{% csrf_token %}<button class="btn wide">Reserve my seat 🎟️</button></form>
+    {% endif %}
+  </aside>
+</section>
+
+{% if is_owner %}
+<section class="panel"><h2>Participants ({{ attendees|length }})</h2>
+  {% for r in attendees %}<div class="reqrow">{% include "_avatar.html" with p=r.user.profile cls="xs" %}
+    <b>{{ r.user.first_name|default:r.user.username }}</b><span class="muted">{{ r.user.email }}</span></div>
+  {% empty %}<p class="muted">No one has reserved a seat yet.</p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

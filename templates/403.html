@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not allowed{% endblock %}
+{% block content %}
+<div class="panel center"><h1>🔒 Organisers only</h1><p class="muted">Only the coordinator who created a workshop can edit or delete it.</p>
+<a class="btn" href="{% url 'catalog' %}">Back to workshops</a></div>
+{% endblock %}

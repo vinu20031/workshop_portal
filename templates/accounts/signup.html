@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Join{% endblock %}
+{% block content %}
+<section class="panel narrow"><h1>Join Conclave</h1>
+<form method="post" enctype="multipart/form-data" class="form" id="signup-form">{% csrf_token %}{% include "_form_fields.html" %}
+<button class="btn">Create account</button></form>
+<p class="muted">Already a member? <a href="{% url 'login' %}">Log in</a></p></section>
+{% endblock %}

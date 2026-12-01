@@ -6,22 +6,26 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # --- Environment-driven secrets (never hard-code in production) ---
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-me")
-DEBUG = os.environ.get("DEBUG", "True") == "True"
+
+# Render sets RENDER=true automatically, so production defaults to DEBUG=False there.
+# Locally (no RENDER variable) it defaults to True.
+DEBUG = os.environ.get("DEBUG", "False" if os.environ.get("RENDER") else "True") == "True"
+
 ALLOWED_HOSTS = [
-    h
+    h.strip()
     for h in os.environ.get(
         "ALLOWED_HOSTS",
-        "localhost,127.0.0.1,.onrender.com,workshop-portal-hyc1.onrender.com",
+        "localhost,127.0.0.1,.onrender.com,.pythonanywhere.com",
     ).split(",")
-    if h
+    if h.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
-    o
+    o.strip()
     for o in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
-        "https://*.onrender.com,https://workshop-portal-hyc1.onrender.com",
+        "https://*.onrender.com,https://*.pythonanywhere.com",
     ).split(",")
-    if o
+    if o.strip()
 ]
 
 INSTALLED_APPS = [
